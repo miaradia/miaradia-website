@@ -8,7 +8,6 @@ type ProjectTimelineProps = {
       description: string;
       categoryLabel: string;
       highlightBadge?: string;
-      amountLabel?: string;
     }
   >;
   labels: {
@@ -76,10 +75,6 @@ export default function ProjectTimeline({ projects, labels }: ProjectTimelinePro
                 </p>
               )}
             </div>
-
-            {project.amountLabel && (
-              <p className="mt-4 text-base font-bold text-brand-green">{project.amountLabel}</p>
-            )}
 
             {project.highlight && project.highlightBadge && (
               <div className="mt-4">

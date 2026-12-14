@@ -22,7 +22,7 @@ export default async function MissionSection() {
               src="/community-meeting.jpeg"
               alt={t('image_alt')}
               width={640}
-              height={480}
+              height={288}
               className="rounded-2xl shadow-2xl ring-1 ring-white/10"
             />
           </div>

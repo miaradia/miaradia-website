@@ -11,7 +11,6 @@ interface TimelineEvent {
   description: string;
   category: ProjectCategory;
   client: string;
-  amount?: number;
   highlight?: boolean;
 }
 
@@ -35,7 +34,6 @@ export default function InteractiveTimelineSection() {
     description: tProjects(`items.${project.id}.description`),
     category: project.category,
     client: project.client,
-    amount: project.amount,
     highlight: project.highlight,
   }));
 
@@ -46,7 +44,7 @@ export default function InteractiveTimelineSection() {
   const categories: (ProjectCategory | 'All')[] = ['All', 'Conservation', 'Development', 'Governance', 'Health'];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-gray-50 to-white py-20">
+    <section id="projects" className="relative overflow-hidden bg-gradient-to-b from-gray-50 to-white py-20">
       {/* Background pattern */}
       <div className="absolute inset-0 opacity-30">
         <div className="absolute inset-0" style={{
@@ -73,6 +71,8 @@ export default function InteractiveTimelineSection() {
           {categories.map((category) => (
             <button
               key={category}
+              type="button"
+              aria-pressed={selectedCategory === category}
               onClick={() => setSelectedCategory(category)}
               className={`rounded-full px-6 py-2 text-sm font-medium transition-all duration-300 ${
                 selectedCategory === category
@@ -117,7 +117,7 @@ export default function InteractiveTimelineSection() {
                 }`}>
                   <div className={`group relative overflow-hidden rounded-2xl bg-white p-6 shadow-lg transition-all duration-300 ${
                     hoveredEvent === `${event.year}-${index}` ? 'shadow-2xl scale-105' : ''
-                  } ${event.highlight ? 'ring-2 ring-brand-accent ring-opacity-50' : ''}`}>
+                  } ${event.highlight ? 'ring-2 ring-brand-accent/60' : ''}`}>
                     
                     {/* Gradient overlay */}
                     <div className="absolute inset-0 bg-gradient-to-br from-brand-green/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -126,7 +126,7 @@ export default function InteractiveTimelineSection() {
                       <div className="mb-3 flex items-center justify-between">
                         <span className="text-lg font-bold text-brand-green">{event.year}</span>
                         {event.highlight && (
-                          <span className="inline-flex items-center rounded-full bg-brand-accent px-3 py-1 text-xs font-medium text-white">
+                          <span className="inline-flex items-center rounded-full bg-brand-accent px-3 py-1 text-xs font-semibold text-gray-900">
                             {t('featured_project')}
                           </span>
                         )}
@@ -150,12 +150,6 @@ export default function InteractiveTimelineSection() {
                         <span className="text-sm text-gray-500">
                           {event.client}
                         </span>
-
-                        {event.amount && (
-                          <span className="text-sm font-medium text-brand-green">
-                            {event.amount.toLocaleString()} MGA
-                          </span>
-                        )}
                       </div>
                     </div>
                   </div>
@@ -177,8 +171,8 @@ export default function InteractiveTimelineSection() {
               </p>
             </div>
             <a
-              href="#projects"
-              className="inline-flex items-center rounded-xl bg-brand-green px-6 py-3 text-white font-semibold shadow-lg transition hover:bg-brand-green-dark hover:shadow-xl"
+              href="#contact"
+              className="inline-flex items-center rounded-xl bg-brand-green px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-brand-green-dark hover:shadow-xl"
             >
               {t('cta_button')}
               <svg className="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

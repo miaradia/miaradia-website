@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Container from '@/components/ui/Container';
 
@@ -16,17 +16,10 @@ interface InterventionArea {
   keyProjects: string[];
 }
 
-interface MapPin {
-  area: InterventionArea;
-  x: number;
-  y: number;
-}
-
 export default function GeographicMapSection() {
   const t = useTranslations('GeographicMap');
   const [selectedArea, setSelectedArea] = useState<InterventionArea | null>(null);
   const [hoveredArea, setHoveredArea] = useState<string | null>(null);
-  const mapRef = useRef<HTMLDivElement>(null);
 
   const interventionAreas: InterventionArea[] = [
     {
@@ -109,25 +102,30 @@ export default function GeographicMapSection() {
   ];
 
   const statusColors = {
-    active: { 
-      bg: 'bg-green-500', 
-      ring: 'ring-green-400', 
+    active: {
+      pin: '#22c55e',
+      bg: 'bg-green-500',
       text: 'text-green-700',
-      label: t('status.active')
+      badge: 'bg-green-500/15 text-green-700',
+      label: t('status.active'),
     },
-    completed: { 
-      bg: 'bg-blue-500', 
-      ring: 'ring-blue-400', 
+    completed: {
+      pin: '#3b82f6',
+      bg: 'bg-blue-500',
       text: 'text-blue-700',
-      label: t('status.completed')
+      badge: 'bg-blue-500/15 text-blue-700',
+      label: t('status.completed'),
     },
-    planned: { 
-      bg: 'bg-yellow-500', 
-      ring: 'ring-yellow-400', 
+    planned: {
+      pin: '#eab308',
+      bg: 'bg-yellow-500',
       text: 'text-yellow-700',
-      label: t('status.planned')
+      badge: 'bg-yellow-500/15 text-yellow-700',
+      label: t('status.planned'),
     },
   };
+
+  const statusesInUse = [...new Set(interventionAreas.map((area) => area.status))];
 
   const totalStats = {
     projects: interventionAreas.reduce((sum, area) => sum + area.projects, 0),
@@ -183,21 +181,18 @@ export default function GeographicMapSection() {
                 </h3>
                 
                 {/* Legend */}
-                <div className="flex gap-4 text-sm">
-                  {Object.entries(statusColors).map(([status, colors]) => (
+                <div className="flex flex-wrap gap-4 text-sm">
+                  {statusesInUse.map((status) => (
                     <div key={status} className="flex items-center gap-2">
-                      <div className={`h-3 w-3 rounded-full ${colors.bg}`} />
-                      <span className="text-gray-600">{colors.label}</span>
+                      <div className={`h-3 w-3 rounded-full ${statusColors[status].bg}`} />
+                      <span className="text-gray-600">{statusColors[status].label}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Madagascar Map SVG */}
-              <div 
-                ref={mapRef}
-                className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-gradient-to-br from-blue-100 to-green-100"
-              >
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-gradient-to-br from-blue-100 to-green-100">
                 {/* Simplified Madagascar outline */}
                 <svg
                   viewBox="0 0 100 120"
@@ -215,7 +210,22 @@ export default function GeographicMapSection() {
                   
                   {/* Intervention area pins */}
                   {interventionAreas.map((area) => (
-                    <g key={area.id}>
+                    <g
+                      key={area.id}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={area.name}
+                      onMouseEnter={() => setHoveredArea(area.id)}
+                      onMouseLeave={() => setHoveredArea(null)}
+                      onClick={() => setSelectedArea(area)}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault();
+                          setSelectedArea(area);
+                        }
+                      }}
+                      className="cursor-pointer focus:outline-none"
+                    >
                       {/* Pin shadow */}
                       <circle
                         cx={area.coordinates.x + 1}
@@ -224,32 +234,27 @@ export default function GeographicMapSection() {
                         fill="rgba(0,0,0,0.2)"
                         className="transition-all duration-300"
                       />
-                      
+
                       {/* Main pin */}
                       <circle
                         cx={area.coordinates.x}
                         cy={area.coordinates.y}
                         r={hoveredArea === area.id ? "5" : "3.5"}
                         fill="white"
-                        stroke={statusColors[area.status].bg.replace('bg-', '')}
+                        stroke={statusColors[area.status].pin}
                         strokeWidth="2"
-                        className={`cursor-pointer transition-all duration-300 ${
+                        className={`transition-all duration-300 ${
                           selectedArea?.id === area.id ? 'animate-pulse' : ''
                         }`}
-                        onMouseEnter={() => setHoveredArea(area.id)}
-                        onMouseLeave={() => setHoveredArea(null)}
-                        onClick={() => setSelectedArea(area)}
                       />
-                      
+
                       {/* Inner pin dot */}
                       <circle
                         cx={area.coordinates.x}
                         cy={area.coordinates.y}
                         r={hoveredArea === area.id ? "2.5" : "2"}
-                        className={`cursor-pointer transition-all duration-300 ${statusColors[area.status].bg}`}
-                        onMouseEnter={() => setHoveredArea(area.id)}
-                        onMouseLeave={() => setHoveredArea(null)}
-                        onClick={() => setSelectedArea(area)}
+                        fill={statusColors[area.status].pin}
+                        className="pointer-events-none transition-all duration-300"
                       />
 
                       {/* Area label */}
@@ -260,7 +265,7 @@ export default function GeographicMapSection() {
                           textAnchor="middle"
                           fontSize="3"
                           fill="#374151"
-                          className="font-semibold pointer-events-none"
+                          className="pointer-events-none font-semibold"
                         >
                           {area.name}
                         </text>
@@ -297,16 +302,14 @@ export default function GeographicMapSection() {
 
           {/* Area Details Panel */}
           <div className="lg:col-span-1">
-            <div className="rounded-2xl bg-white p-6 shadow-2xl h-full">
+            <div className="rounded-2xl bg-white p-6 shadow-2xl h-full" aria-live="polite">
               {selectedArea ? (
                 <>
                   <div className="mb-4 flex items-center justify-between">
                     <h3 className="text-xl font-semibold text-gray-900">
                       {selectedArea.name}
                     </h3>
-                    <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ${
-                      statusColors[selectedArea.status].bg.replace('bg-', 'bg-opacity-20 bg-')
-                    } ${statusColors[selectedArea.status].text}`}>
+                    <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ${statusColors[selectedArea.status].badge}`}>
                       {statusColors[selectedArea.status].label}
                     </span>
                   </div>
@@ -333,7 +336,7 @@ export default function GeographicMapSection() {
                     <div className="space-y-2">
                       {selectedArea.keyProjects.map((project, index) => (
                         <div key={index} className="flex items-center gap-2 text-sm text-gray-600">
-                          <div className="h-1.5 w-1.5 rounded-full bg-brand-green" />
+                          <div className="h-1.5 w-1.5 rounded-full bg-brand-green" aria-hidden="true" />
                           {project}
                         </div>
                       ))}
@@ -341,6 +344,7 @@ export default function GeographicMapSection() {
                   </div>
 
                   <button
+                    type="button"
                     onClick={() => setSelectedArea(null)}
                     className="w-full rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-200"
                   >
@@ -349,7 +353,7 @@ export default function GeographicMapSection() {
                 </>
               ) : (
                 <div className="text-center text-gray-500">
-                  <div className="mb-4 text-4xl">🗺️</div>
+                  <div className="mb-4 text-4xl" aria-hidden="true">🗺️</div>
                   <h3 className="mb-2 text-lg font-semibold">{t('select_area_title')}</h3>
                   <p className="text-sm">{t('select_area_description')}</p>
                 </div>
@@ -368,14 +372,16 @@ export default function GeographicMapSection() {
             {interventionAreas.map((area) => (
               <button
                 key={area.id}
+                type="button"
+                aria-pressed={selectedArea?.id === area.id}
                 onClick={() => setSelectedArea(area)}
                 className={`text-left rounded-xl bg-white p-4 shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl ${
-                  selectedArea?.id === area.id ? 'ring-2 ring-brand-green ring-opacity-50' : ''
+                  selectedArea?.id === area.id ? 'ring-2 ring-brand-green/50' : ''
                 }`}
               >
                 <div className="mb-2 flex items-center justify-between">
                   <h4 className="font-semibold text-gray-900">{area.name}</h4>
-                  <span className={`h-3 w-3 rounded-full ${statusColors[area.status].bg}`} />
+                  <span className={`h-3 w-3 rounded-full ${statusColors[area.status].bg}`} aria-hidden="true" />
                 </div>
                 
                 <p className="mb-3 text-sm text-gray-600">{area.region}</p>

@@ -24,7 +24,7 @@ export default async function HistorySection() {
               src="/limite-ap-ranobe.jpeg"
               alt={t('image_alt')}
               width={640}
-              height={480}
+              height={360}
               className="relative rounded-2xl shadow-xl"
             />
           </div>

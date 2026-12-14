@@ -1,19 +1,15 @@
 import { setRequestLocale } from 'next-intl/server';
 import ActivitiesSection from '@/components/sections/ActivitiesSection';
-import CofavGrantSection from '@/components/sections/CofavGrantSection';
+import CofavActionsSection from '@/components/sections/CofavActionsSection';
 import ContactSection from '@/components/sections/ContactSection';
+import GeographicMapSection from '@/components/sections/GeographicMapSection';
 import HeroSection from '@/components/sections/HeroSection';
 import HistorySection from '@/components/sections/HistorySection';
-import MissionSection from '@/components/sections/MissionSection';
-import ProjectsSection from '@/components/sections/ProjectsSection';
-import TeamSection from '@/components/sections/TeamSection';
 import ImpactMetricsSection from '@/components/sections/ImpactMetricsSection';
 import InteractiveTimelineSection from '@/components/sections/InteractiveTimelineSection';
-import ExpertNetworkSection from '@/components/sections/ExpertNetworkSection';
+import MissionSection from '@/components/sections/MissionSection';
 import PartnersSection from '@/components/sections/PartnersSection';
-import GeographicMapSection from '@/components/sections/GeographicMapSection';
-import FieldGallerySection from '@/components/sections/FieldGallerySection';
-import CofavActionsSection from "@/components/sections/CofavActionsSection";
+import TeamSection from '@/components/sections/TeamSection';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -24,20 +20,17 @@ export default async function Home({ params }: Props) {
   setRequestLocale(locale);
 
   return (
-    <main className="pt-[72px]">
+    <main id="main-content" className="pt-[72px]">
       <HeroSection />
       <ImpactMetricsSection />
-      {/* <CofavGrantSection /> */}
-      <CofavActionsSection/>
-      <InteractiveTimelineSection />
+      <HistorySection />
       <MissionSection />
       <ActivitiesSection />
+      <InteractiveTimelineSection />
+      <CofavActionsSection />
       <TeamSection />
-      <ExpertNetworkSection />
       <PartnersSection />
       <GeographicMapSection />
-      {/* <ProjectsSection /> */}
-      <FieldGallerySection />
       <ContactSection />
     </main>
   );

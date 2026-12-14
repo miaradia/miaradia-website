@@ -23,10 +23,10 @@ export default async function CofavActionsSection() {
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div>
               <div className="text-5xl font-bold text-green-300">
-                140 M Ar
+                {cofavActions.length}
               </div>
               <p className="mt-2 text-green-100">
-                {t("grant_amount")}
+                {t("actions_label")}
               </p>
             </div>
 
@@ -56,7 +56,7 @@ export default async function CofavActionsSection() {
               key={action.id}
               className="rounded-3xl border border-white/10 bg-white/10 p-8 backdrop-blur transition hover:bg-white/15"
             >
-              <div className="mb-5 text-5xl">
+              <div className="mb-5 text-5xl" aria-hidden="true">
                 {action.icon}
               </div>
 

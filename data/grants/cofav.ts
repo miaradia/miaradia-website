@@ -10,5 +10,3 @@ export const cofavTeamMeta: CofavRoleMeta[] = [
   { id: 'patrol', name: 'MAHATAMANA Zafimanahaka' },
   { id: 'drone', name: 'SOLONDRAIBENY Benjamin Vincent' },
 ];
-
-export const COFAV_GRANT_AMOUNT = 140_000_000;

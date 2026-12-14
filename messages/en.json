@@ -18,7 +18,9 @@
     "donate": "Support Us",
     "subtitle": "Development and local expertise",
     "menu_open": "Open menu",
-    "menu_close": "Close menu"
+    "menu_close": "Close menu",
+    "nav_label": "Main navigation",
+    "skip_to_content": "Skip to main content"
   },
   "Hero": {
     "eyebrow": "NGO · Madagascar · Since 2002",
@@ -79,13 +81,12 @@
     "card_6_desc": "Supporting employment creation and entrepreneurship development."
   },
   "Projects": {
-    "eyebrow": "Impact & funding",
-    "title": "Services and Funding History",
+    "eyebrow": "Impact & delivery",
+    "title": "Services and Track Record",
     "subtitle": "Track record of MIARADIA projects in governance, conservation, community development and environmental law enforcement.",
     "client_label": "Donor / Client",
     "locations_label": "Areas",
-    "amount_label": "{amount} MGA",
-    "current_grant_badge": "Active Grant 2026 — COFAV",
+    "current_grant_badge": "Active programme 2026 — COFAV",
     "categories": {
       "Governance": "Governance",
       "Conservation": "Conservation",
@@ -140,7 +141,7 @@
       },
       "cofav-2026": {
         "title": "Law Enforcement & COFAV Protection Program",
-        "description": "Funding for environmental law enforcement and COFAV forest corridor protection."
+        "description": "Project for environmental law enforcement and COFAV forest corridor protection."
       }
     }
   },
@@ -181,9 +182,9 @@
   "Cofav": {
     "eyebrow": "Active Project",
     "title": "Strengthening Law Enforcement for COFAV Protection",
-    "subtitle": "Project funded by Conservation Allies to protect forest resources.",
+    "subtitle": "Project implemented with the support of Conservation Allies to protect forest resources.",
 
-    "grant_amount": "Conservation Allies Funding",
+    "actions_label": "Key actions",
     "grant_active": "Active Project",
     "grant_location": "Haute Matsiatra - Ihorombe - Atsimo Atsinanana",
 
@@ -241,6 +242,7 @@
     "error_message": "An error occurred. Please try again.",
     "sending": "Sending...",
     "form_subject": "New message from MIARADIA website",
+    "consent": "I agree that my information will be used only to respond to my request.",
     "image_alt": "MIARADIA field base"
   },
   "ImpactMetrics": {
@@ -249,9 +251,9 @@
     "subtitle": "Real numbers showing our commitment to Madagascar's development and environmental conservation.",
     "years_experience": "Years of Experience",
     "projects_completed": "Projects Completed",
-    "regions_cofav": "Regions Covered",
+    "regions_covered": "Regions Covered",
     "communes_served": "Communes Served",
-    "current_funding_mga": "Current Funding (MGA)",
+    "cofav_actions": "COFAV actions",
     "active_partnerships": "Partnerships",
     "cta_title": "Ready to Partner with Us?",
     "cta_description": "Join us in creating sustainable impact across Madagascar.",
@@ -263,9 +265,9 @@
     "subtitle": "Explore our project history and see how we've grown from local initiatives to international partnerships.",
     "filter_all": "All Projects",
     "featured_project": "Featured",
-    "cta_title": "Interested in Our Work?",
-    "cta_description": "Explore detailed project documentation.",
-    "cta_button": "View All Projects"
+    "cta_title": "Have a project in mind?",
+    "cta_description": "Let's discuss your initiative and how MIARADIA can support you.",
+    "cta_button": "Contact us"
   },
   "ExpertNetwork": {
     "eyebrow": "Expert Network",
@@ -350,7 +352,6 @@
     "stats": {
       "active_partners": "Partners",
       "years_collaboration": "Years of Collaboration",
-      "current_funding": "Current Funding",
       "joint_projects": "Joint Projects"
     },
     "partners": {
@@ -482,8 +483,10 @@
   },
   "Footer": {
     "description": "MIARADIA supports socio-economic development, training and community projects in Madagascar since 2002.",
-    "grant_title": "Active Grant: Conservation Allies",
-    "grant_description": "COFAV corridor protection - forest conservation and law enforcement in the forest conservation domain across Haute Matsiatra, Ihorombe, and Atsimo Atsinanana regions.",
+    "grant_title": "Active programme: Conservation Allies",
+    "grant_description": "COFAV corridor protection - forest conservation and law enforcement across Haute Matsiatra, Ihorombe, and Atsimo Atsinanana regions.",
+    "grant_status": "Active project",
+    "grant_zone": "COFAV corridor",
     "impact_title": "Creating Lasting Impact Across Madagascar",
     "quick_links": "Quick Links",
     "follow_us": "Follow Us",

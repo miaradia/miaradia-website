@@ -13,9 +13,6 @@ export default async function ProjectsSection() {
     description: t(`items.${project.id}.description`),
     categoryLabel: t(`categories.${project.category}`),
     highlightBadge: project.highlight ? t('current_grant_badge') : undefined,
-    amountLabel: project.amount
-      ? t('amount_label', { amount: project.amount.toLocaleString() })
-      : undefined,
   }));
 
   return (

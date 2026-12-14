@@ -1,9 +1,8 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useCallback, useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import Container from '@/components/ui/Container';
-import Image from 'next/image';
 
 interface GalleryItem {
   id: string;
@@ -22,7 +21,6 @@ export default function FieldGallerySection() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedImage, setSelectedImage] = useState<GalleryItem | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const galleryItems: GalleryItem[] = [
     {
@@ -126,24 +124,28 @@ export default function FieldGallerySection() {
     setCurrentIndex(filteredItems.findIndex(i => i.id === item.id));
   };
 
-  const closeLightbox = () => {
+  const closeLightbox = useCallback(() => {
     setSelectedImage(null);
-  };
+  }, []);
 
-  const navigateImage = (direction: 'prev' | 'next') => {
-    const newIndex = direction === 'next' 
-      ? (currentIndex + 1) % filteredItems.length
-      : (currentIndex - 1 + filteredItems.length) % filteredItems.length;
-    
-    setCurrentIndex(newIndex);
-    setSelectedImage(filteredItems[newIndex]);
-  };
+  const navigateImage = useCallback(
+    (direction: 'prev' | 'next') => {
+      const newIndex =
+        direction === 'next'
+          ? (currentIndex + 1) % filteredItems.length
+          : (currentIndex - 1 + filteredItems.length) % filteredItems.length;
+
+      setCurrentIndex(newIndex);
+      setSelectedImage(filteredItems[newIndex]);
+    },
+    [currentIndex, filteredItems]
+  );
 
   // Keyboard navigation for lightbox
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!selectedImage) return;
-      
+
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft') navigateImage('prev');
       if (e.key === 'ArrowRight') navigateImage('next');
@@ -151,7 +153,7 @@ export default function FieldGallerySection() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedImage, currentIndex, filteredItems]);
+  }, [selectedImage, closeLightbox, navigateImage]);
 
   const categoryColors = {
     fieldwork: 'bg-blue-100 text-blue-700',
@@ -226,7 +228,7 @@ export default function FieldGallerySection() {
 
         {/* Gallery Grid */}
         <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filteredItems.map((item, index) => (
+          {filteredItems.map((item) => (
             <div
               key={item.id}
               className="group relative overflow-hidden rounded-2xl bg-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl cursor-pointer"

@@ -29,7 +29,7 @@ export default async function ContactSection() {
                 <div className="flex items-center gap-4">
                   <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-white">
                     <svg
-                      className="h-6 w-6 text-brand-accent"
+                      className="h-6 w-6 text-brand-green-dark"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -44,8 +44,8 @@ export default async function ContactSection() {
                     </svg>
                   </div>
                   <div>
-                    <p className="font-bold text-white">{t('opening_hours')}</p>
-                    <p className="text-orange-50">{t('open_24_7')}</p>
+                    <p className="font-bold text-gray-900">{t('opening_hours')}</p>
+                    <p className="text-gray-800">{t('open_24_7')}</p>
                   </div>
                 </div>
               </div>

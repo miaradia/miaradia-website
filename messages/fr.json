@@ -18,7 +18,9 @@
     "donate": "Soutenir",
     "subtitle": "Développement et expertise locale",
     "menu_open": "Ouvrir le menu",
-    "menu_close": "Fermer le menu"
+    "menu_close": "Fermer le menu",
+    "nav_label": "Navigation principale",
+    "skip_to_content": "Aller au contenu principal"
   },
   "Hero": {
     "eyebrow": "ONG · Madagascar · Depuis 2002",
@@ -79,13 +81,12 @@
     "card_6_desc": "Promotion de l'emploi et accompagnement vers l'auto-entrepreneuriat."
   },
   "Projects": {
-    "eyebrow": "Impact & financements",
-    "title": "Nos prestations et financements",
+    "eyebrow": "Impact & réalisations",
+    "title": "Nos prestations et réalisations",
     "subtitle": "Historique des projets réalisés par MIARADIA dans les domaines de la gouvernance, conservation, développement communautaire et application de la loi environnementale.",
     "client_label": "Bailleur / Client",
     "locations_label": "Zones",
-    "amount_label": "{amount} Ar",
-    "current_grant_badge": "Subvention active 2026 — COFAV",
+    "current_grant_badge": "Programme actif 2026 — COFAV",
     "categories": {
       "Governance": "Gouvernance",
       "Conservation": "Conservation",
@@ -140,7 +141,7 @@
       },
       "cofav-2026": {
         "title": "Programme Law Enforcement & Protection COFAV",
-        "description": "Financement pour l'application de la loi environnementale et protection du corridor forestier COFAV."
+        "description": "Projet pour l'application de la loi environnementale et la protection du corridor forestier COFAV."
       }
     }
   },
@@ -181,9 +182,9 @@
     "Cofav": {
     "eyebrow": "Projet actif",
     "title": "Renforcement de l'application de la loi pour la protection du COFAV",
-    "subtitle": "Projet financé par Conservation Allies pour la protection des ressources forestières.",
+    "subtitle": "Projet mis en œuvre avec le soutien de Conservation Allies pour la protection des ressources forestières.",
 
-    "grant_amount": "Financement Conservation Allies",
+    "actions_label": "Actions clés",
     "grant_active": "Projet actif",
     "grant_location": "Haute Matsiatra - Ihorombe - Atsimo Atsinanana",
 
@@ -241,6 +242,7 @@
     "error_message": "Erreur lors de l'envoi. Veuillez réessayer.",
     "sending": "Envoi en cours...",
     "form_subject": "Nouveau message depuis le site MIARADIA",
+    "consent": "J'accepte que mes informations soient utilisées uniquement pour répondre à ma demande.",
     "image_alt": "Base vie MIARADIA"
   },
   "ImpactMetrics": {
@@ -249,9 +251,9 @@
     "subtitle": "Des chiffres concrets démontrant notre engagement pour le développement et la conservation environnementale à Madagascar.",
     "years_experience": "Années d'Expérience",
     "projects_completed": "Projets Réalisés",
-    "regions_cofav": "Régions Couvertes",
+    "regions_covered": "Régions Couvertes",
     "communes_served": "Communes Servies",
-    "current_funding_mga": "Financement Actuel (Ar)",
+    "cofav_actions": "Actions COFAV",
     "active_partnerships": "Partenariats",
     "cta_title": "Prêt à Collaborer?",
     "cta_description": "Rejoignez-nous pour créer un impact durable à Madagascar.",
@@ -263,9 +265,9 @@
     "subtitle": "Explorez notre histoire de projets et découvrez comment nous avons évolué d'initiatives locales vers des partenariats internationaux.",
     "filter_all": "Tous les Projets",
     "featured_project": "À la Une",
-    "cta_title": "Intéressé par Notre Travail?",
-    "cta_description": "Explorez la documentation détaillée de nos projets.",
-    "cta_button": "Voir Tous les Projets"
+    "cta_title": "Un projet à développer ?",
+    "cta_description": "Parlons de votre initiative et de la manière dont MIARADIA peut vous accompagner.",
+    "cta_button": "Nous contacter"
   },
   "ExpertNetwork": {
     "eyebrow": "Réseau d'Experts",
@@ -337,7 +339,7 @@
     "subtitle": "Partenariats collaboratifs avec des organisations internationales de premier plan, bailleurs et agences gouvernementales.",
     "filter_all": "Tous les Partenaires",
     "featured_partner": "À la Une",
-    "since": "",
+    "since": "Depuis",
     "key_projects": "Projets Clés",
     "more": "de plus",
     "view_projects": "Voir Projets",
@@ -350,7 +352,6 @@
     "stats": {
       "active_partners": "Partenaires",
       "years_collaboration": "Années de Collaboration",
-      "current_funding": "Financement Actuel",
       "joint_projects": "Projets Conjoints"
     },
     "partners": {
@@ -482,8 +483,10 @@
   },
   "Footer": {
     "description": "MIARADIA accompagne le développement socio-économique, la formation et les projets communautaires à Madagascar depuis 2002.",
-    "grant_title": "Subvention active : Conservation Allies",
+    "grant_title": "Programme actif : Conservation Allies",
     "grant_description": "Protection du corridor COFAV — application des lois environnementales dans les régions Haute Matsiatra, Ihorombe et Atsimo Atsinanana.",
+    "grant_status": "Projet en cours",
+    "grant_zone": "Corridor COFAV",
     "impact_title": "Créer un Impact Durable à Travers Madagascar",
     "quick_links": "Liens Rapides",
     "follow_us": "Suivez-nous",

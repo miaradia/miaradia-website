@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import Container from '@/components/ui/Container';
 import SectionHeader from '@/components/ui/SectionHeader';
-import { COFAV_GRANT_AMOUNT, cofavTeamMeta } from '@/data/grants/cofav';
+import { cofavTeamMeta } from '@/data/grants/cofav';
 
 export default async function CofavGrantSection() {
   const t = await getTranslations('Cofav');
@@ -46,11 +46,9 @@ export default async function CofavGrantSection() {
         </div>
 
         <div className="mt-12 rounded-2xl border border-brand-green/40 bg-brand-green/20 p-8 text-center backdrop-blur-sm">
-          <h3 className="text-2xl font-bold">{t('grant_title')}</h3>
+          <h3 className="text-2xl font-bold">{t('title')}</h3>
           <p className="mx-auto mt-3 max-w-2xl text-green-100">
-            {t('grant_description', {
-              amount: COFAV_GRANT_AMOUNT.toLocaleString(),
-            })}
+            {t('subtitle')}
           </p>
         </div>
       </Container>

@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { usePathname, useRouter } from '@/i18n/navigation';
 
-const DONATION_LINK = '#';
+const DONATION_LINK = '#contact';
 
 const navLinks = [
   { href: '#home', key: 'home' as const },
@@ -25,7 +25,8 @@ export default function Navbar() {
   const router = useRouter();
 
   const switchLocale = (newLocale: 'fr' | 'en') => {
-    router.replace(pathname, { locale: newLocale });
+    const hash = typeof window === 'undefined' ? '' : window.location.hash;
+    router.replace(`${pathname}${hash}`, { locale: newLocale });
     setIsOpen(false);
   };
 
@@ -33,7 +34,16 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-gray-100 bg-white/95 shadow-sm backdrop-blur-md">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-8">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-brand-green focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      >
+        {t('skip_to_content')}
+      </a>
+      <nav
+        aria-label={t('nav_label')}
+        className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-8"
+      >
         <a href="#home" className="group flex items-center gap-3">
           <Image
             src="/logo-miaradia.png"

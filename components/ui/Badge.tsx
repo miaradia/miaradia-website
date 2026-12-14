@@ -11,7 +11,7 @@ const variants = {
   purple: 'bg-purple-100 text-purple-800 border-purple-200',
   red: 'bg-red-100 text-red-800 border-red-200',
   gray: 'bg-gray-100 text-gray-700 border-gray-200',
-  highlight: 'bg-brand-green text-white border-brand-green',
+  highlight: 'bg-brand-green-dark text-white border-brand-green-dark',
 };
 
 const sizes = {
