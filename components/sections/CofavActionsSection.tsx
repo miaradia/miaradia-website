@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import Container from "@/components/ui/Container";
+import Photo from "@/components/ui/Photo";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { cofavActions } from "@/data/cofavAction";
 
@@ -18,6 +19,21 @@ export default async function CofavActionsSection() {
           subtitle={t("subtitle")}
           theme="dark"
         />
+
+        <div className="relative mb-12 aspect-[16/9] overflow-hidden rounded-3xl border border-white/15">
+          <Photo
+            src="/images/cofav.jpg"
+            alt={t("image_alt")}
+            fill
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            className="object-cover"
+            fallbackLabel={t("image_alt")}
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-green-950/70 via-green-950/10 to-transparent"
+            aria-hidden="true"
+          />
+        </div>
 
         <div className="mb-16 rounded-3xl border border-white/20 bg-white/10 p-8 backdrop-blur">
           <div className="grid md:grid-cols-3 gap-8 text-center">

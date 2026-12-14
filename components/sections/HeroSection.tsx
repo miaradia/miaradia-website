@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import Container from '@/components/ui/Container';
+import Photo from '@/components/ui/Photo';
 
 export default async function HeroSection() {
   const t = await getTranslations('Hero');
@@ -8,13 +8,14 @@ export default async function HeroSection() {
   return (
     <section id="home" className="relative flex min-h-[92vh] items-center justify-center overflow-hidden text-white">
       <div className="absolute inset-0">
-        <Image
-          src="/hero-action.jpeg"
+        <Photo
+          src="/images/hero.jpg"
           alt={t('image_alt')}
           fill
           priority
           className="object-cover"
           sizes="100vw"
+          fallbackLabel={t('image_alt')}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/75" />
       </div>

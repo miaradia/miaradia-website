@@ -26,6 +26,7 @@ export default async function TeamSection() {
                 status={member.status}
                 statusLabel={t(`status.${member.status}`)}
                 expertise={expertise}
+                photo={member.photo}
               />
             );
           })}

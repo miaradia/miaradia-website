@@ -38,10 +38,15 @@ public/                # images et logos
 ## Modifier le contenu
 
 - **Textes** : `messages/fr.json` et `messages/en.json`. Les deux fichiers doivent conserver les mêmes clés.
+- **Photos** : voir `PHOTOS.md` pour la liste des fichiers attendus dans `public/images/`.
 - **Projets** : `data/projects/index.ts`. Les fiches sont associées aux textes `Projects.items.<id>` dans les fichiers de messages.
 - **Équipe** : `data/team/index.ts` + `Team.members.<id>` dans les messages.
 - **Chiffres de l’organisation** : `data/organization.ts`.
 - **COFAV** : `data/cofavAction.ts` et `data/grants/cofav.ts`.
+
+### Photos
+
+Les emplacements sont déjà câblés vers `public/images/`. Si un fichier est absent, un visuel de secours (dégradé vert) ou les initiales s’affichent à la place. La liste complète des fichiers, sujets et dimensions est dans `PHOTOS.md`.
 
 ### Montants financiers
 
@@ -59,12 +64,11 @@ Les sections suivantes sont conservées dans le code mais ne sont plus rendues, 
 ## Déploiement
 
 1. `npm run build`
-2. Déposer le contenu de `out/` à la racine du site.
-3. Configurer sur l’hébergeur une redirection `301` de `/` vers `/fr/` (la page `/` générée par Next ne contient qu’une redirection côté client).
+2. Déposer le contenu de `out/` à la racine du site, ou laisser Vercel déployer depuis `main`.
+3. `vercel.json` gère la redirection `301` de `/` vers `/fr/` et les en-têtes de sécurité de base.
 
 ## Points restant à finaliser
 
-- Redirection serveur de `/` vers `/fr/`.
 - URL canonique, hreflang, `sitemap.xml`, `robots.txt`, image Open Graph.
 - Page 404 localisée.
 - Vraies photos de galerie et logos partenaires.

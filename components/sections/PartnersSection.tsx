@@ -3,27 +3,18 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Container from '@/components/ui/Container';
+import PartnerLogo from '@/components/ui/PartnerLogo';
 import { projectsMeta, yearsOfExperience } from '@/data';
 
 interface Partner {
   id: string;
   name: string;
   type: 'donor' | 'implementation' | 'technical' | 'government';
+  logo: string;
   description: string;
   partnership_since: string;
   projects: string[];
   featured?: boolean;
-}
-
-function getInitials(name: string) {
-  return name
-    .replace(/\(.*?\)/g, '')
-    .split(/[\s/-]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((word) => word.charAt(0))
-    .join('')
-    .toUpperCase();
 }
 
 export default function PartnersSection() {
@@ -35,6 +26,7 @@ export default function PartnersSection() {
       id: 'conservation-allies',
       name: 'Conservation Allies',
       type: 'donor',
+      logo: '/images/partners/conservation-allies.png',
       description: t('partners.conservation_allies.description'),
       partnership_since: '2026',
       projects: ['COFAV Protection Program'],
@@ -44,6 +36,7 @@ export default function PartnersSection() {
       id: 'conservation-international',
       name: 'Conservation International',
       type: 'donor',
+      logo: '/images/partners/conservation-international.png',
       description: t('partners.conservation_international.description'),
       partnership_since: '2010',
       projects: ['Conservation Pact', 'COBA Development'],
@@ -52,6 +45,7 @@ export default function PartnersSection() {
       id: 'undp-gef',
       name: 'UNDP / GEF',
       type: 'donor',
+      logo: '/images/partners/undp-gef.png',
       description: t('partners.undp_gef.description'),
       partnership_since: '2011',
       projects: ['MIKEA Forest Management'],
@@ -60,6 +54,7 @@ export default function PartnersSection() {
       id: 'fid',
       name: "FID (Fonds d'Intervention pour le Développement)",
       type: 'government',
+      logo: '/images/partners/fid.png',
       description: t('partners.fid.description'),
       partnership_since: '2002',
       projects: ['PCD Development', 'SAGE Management'],
@@ -68,6 +63,7 @@ export default function PartnersSection() {
       id: 'usaid-eri',
       name: 'USAID / ERI',
       type: 'donor',
+      logo: '/images/partners/usaid-eri.png',
       description: t('partners.usaid_eri.description'),
       partnership_since: '2006',
       projects: ['Natural Resource Transfer'],
@@ -76,6 +72,7 @@ export default function PartnersSection() {
       id: 'page-giz',
       name: 'PAGE-GIZ',
       type: 'implementation',
+      logo: '/images/partners/page-giz.png',
       description: t('partners.page_giz.description'),
       partnership_since: '2018',
       projects: ['Rural Development'],
@@ -84,6 +81,7 @@ export default function PartnersSection() {
       id: 'orn-haute-matsiatra',
       name: 'ORN Haute Matsiatra',
       type: 'government',
+      logo: '/images/partners/orn-haute-matsiatra.png',
       description: t('partners.orn_haute_matsiatra.description'),
       partnership_since: '2013',
       projects: ['Nutrition Programs', 'Community Health'],
@@ -92,6 +90,7 @@ export default function PartnersSection() {
       id: 'psdr-upep',
       name: 'PSDR UPEP',
       type: 'implementation',
+      logo: '/images/partners/psdr-upep.png',
       description: t('partners.psdr_upep.description'),
       partnership_since: '2003',
       projects: ['Community Development', 'Farmer Organizations'],
@@ -202,12 +201,7 @@ export default function PartnersSection() {
               )}
 
               <div className="relative flex h-32 items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 p-6">
-                <div
-                  className="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-green/10 text-xl font-bold text-brand-green-dark ring-1 ring-brand-green/20"
-                  aria-hidden="true"
-                >
-                  {getInitials(partner.name)}
-                </div>
+                <PartnerLogo name={partner.name} logo={partner.logo} />
 
                 <div className="absolute bottom-2 left-2">
                   <span className="text-xs text-gray-500">

@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import Container from '@/components/ui/Container';
+import Photo from '@/components/ui/Photo';
 import SectionHeader from '@/components/ui/SectionHeader';
 
 export default async function HistorySection() {
@@ -20,12 +20,13 @@ export default async function HistorySection() {
 
           <div className="relative">
             <div className="absolute -inset-3 rounded-3xl bg-brand-green/10" aria-hidden="true" />
-            <Image
-              src="/limite-ap-ranobe.jpeg"
+            <Photo
+              src="/images/history.jpg"
               alt={t('image_alt')}
               width={640}
               height={360}
               className="relative rounded-2xl shadow-xl"
+              fallbackLabel={t('image_alt')}
             />
           </div>
         </div>

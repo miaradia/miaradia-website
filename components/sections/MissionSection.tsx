@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import Container from '@/components/ui/Container';
+import Photo from '@/components/ui/Photo';
 import SectionHeader from '@/components/ui/SectionHeader';
 
 export default async function MissionSection() {
@@ -18,12 +18,13 @@ export default async function MissionSection() {
 
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="relative order-2 lg:order-1">
-            <Image
-              src="/community-meeting.jpeg"
+            <Photo
+              src="/images/mission.jpg"
               alt={t('image_alt')}
               width={640}
-              height={288}
+              height={360}
               className="rounded-2xl shadow-2xl ring-1 ring-white/10"
+              fallbackLabel={t('image_alt')}
             />
           </div>
 

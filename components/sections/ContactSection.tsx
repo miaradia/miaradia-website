@@ -1,7 +1,7 @@
-import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import ContactForm from '@/components/ui/ContactForm';
 import Container from '@/components/ui/Container';
+import Photo from '@/components/ui/Photo';
 import SectionHeader from '@/components/ui/SectionHeader';
 
 export default async function ContactSection() {
@@ -16,12 +16,13 @@ export default async function ContactSection() {
           <ContactForm />
 
           <div className="relative min-h-[420px]">
-            <Image
-              src="/base-vie.jpeg"
+            <Photo
+              src="/images/contact.jpg"
               alt={t('image_alt')}
               fill
               className="rounded-2xl object-cover shadow-xl"
               sizes="(max-width: 1024px) 100vw, 50vw"
+              fallbackLabel={t('image_alt')}
             />
 
             <div className="absolute bottom-6 left-6 right-6">
